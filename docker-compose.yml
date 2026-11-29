@@ -1,0 +1,68 @@
+# Single-image deployment of the Go server + the unchanged Next frontend, with
+# PostgreSQL. The image is prebuilt on a development machine (see
+# docs/deployment.md); this file never builds anything on the target host.
+#
+#   docker compose up -d
+#
+# Set these in .env next to this file:
+#   APP_SECRET=<openssl rand -hex 32>
+#   POSTGRES_PASSWORD=<a strong password>
+#   UMAMI_GO_IMAGE=<registry>/umami-go:<tag>   (optional; defaults below)
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: umami
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Hard caps: the target host has 1.6 GB total.
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  umami:
+    image: ${UMAMI_GO_IMAGE:-ghcr.io/imupxuu/umami-go:latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${UMAMI_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD}@db:5432/umami
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+      # TZ must be identical for Go and Next inside the image (session salts are
+      # TZ-dependent). The image sets it; this keeps the compose override in sync.
+      TZ: ${TZ:-UTC}
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+      FORCE_SSL: ${FORCE_SSL:-}
+      # Optional geo: mount the mmdb and point GEOLITE_DB_PATH at it.
+      GEOLITE_DB_PATH: ${GEOLITE_DB_PATH:-}
+    volumes:
+      - ${GEOLITE_DIR:-./geo}:/geo:ro
+    deploy:
+      resources:
+        limits:
+          memory: 900M
+          cpus: "1.5"
+    healthcheck:
+      test: ["CMD-SHELL", "/app/container-healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 60s
+
+volumes:
+  pgdata:

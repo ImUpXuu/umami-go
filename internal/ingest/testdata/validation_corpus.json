@@ -1,0 +1,1410 @@
+[
+ {
+  "name": "formula name",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "=cmd()"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "name": {
+       "errors": [
+        "Value must not start with =, +, -, @, tab, or carriage return"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "formula tag",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "tag": "+t"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "tag": {
+       "errors": [
+        "Value must not start with =, +, -, @, tab, or carriage return"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "no source",
+  "body": {
+   "type": "event",
+   "payload": {
+    "url": "/"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "website": {
+       "errors": [
+        "Exactly one of website, link, or pixel must be provided"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "two sources",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "link": "1e5a0000-0000-4000-8000-00000000ee11"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "website": {
+       "errors": [
+        "Exactly one of website, link, or pixel must be provided"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "bad website uuid",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "nope"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "website": {
+       "errors": [
+        "Invalid UUID"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "website null",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": null
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "website": {
+       "errors": [
+        "Invalid input: expected string, received null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "website number",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": 123
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "website": {
+       "errors": [
+        "Invalid input: expected string, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "hostname invalid",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "hostname": "not a host"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "hostname": {
+       "errors": [
+        "Invalid hostname."
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "url invalid",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "url": "http://[bad"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "url": {
+       "errors": [
+        "Invalid URL."
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "referrer invalid",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "referrer": "http://[bad"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "referrer": {
+       "errors": [
+        "Invalid URL."
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "url number",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "url": 123
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "url": {
+       "errors": [
+        "Invalid input: expected string, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "title null",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "title": null
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "title": {
+       "errors": [
+        "Invalid input: expected string, received null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "name number",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": 5
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "name": {
+       "errors": [
+        "Invalid input: expected string, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "data string",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "x",
+    "data": "s"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "data": {
+       "errors": [
+        "Invalid input: expected record, received string"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "data array",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "x",
+    "data": [
+     1
+    ]
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "data": {
+       "errors": [
+        "Invalid input: expected record, received array"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "data null",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "x",
+    "data": null
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "data": {
+       "errors": [
+        "Invalid input: expected record, received null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "data number out of range",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "x",
+    "data": {
+     "n": 1000000000000000
+    }
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "data": {
+       "errors": [
+        "Number is out of range."
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "revenue out of range",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "x",
+    "data": {
+     "revenue": 100000000000000,
+     "currency": "USD"
+    }
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "data": {
+       "errors": [],
+       "properties": {
+        "revenue": {
+         "errors": [
+          "Revenue is out of range."
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "revenue string out of range",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "name": "x",
+    "data": {
+     "revenue": "1e14",
+     "currency": "USD"
+    }
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "data": {
+       "errors": [],
+       "properties": {
+        "revenue": {
+         "errors": [
+          "Revenue is out of range."
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "timestamp negative",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "timestamp": -1
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "timestamp": {
+       "errors": [
+        "Too small: expected number to be >=0"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "timestamp float",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "timestamp": 1.5
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "timestamp": {
+       "errors": [
+        "Invalid input: expected int, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "timestamp too big",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "timestamp": 2147483648
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "timestamp": {
+       "errors": [
+        "Too big: expected number to be <=2147483647"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "timestamp nan",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "timestamp": "abc"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "timestamp": {
+       "errors": [
+        "Invalid input: expected number, received NaN"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "salt too long",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "salt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "salt": {
+       "errors": [
+        "Too big: expected string to have <=100 characters"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "salt number",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "salt": 5
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "salt": {
+       "errors": [
+        "Invalid input: expected string, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "id number",
+  "body": {
+   "type": "event",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "id": 5
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "id": {
+       "errors": [
+        "Invalid input: expected string, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "payload null",
+  "body": {
+   "type": "event",
+   "payload": null
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [
+      "Invalid input: expected object, received null"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "payload array",
+  "body": {
+   "type": "event",
+   "payload": []
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [
+      "Invalid input: expected object, received array"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "payload missing",
+  "body": {
+   "type": "event"
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [
+      "Invalid input: expected object, received undefined"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "type bogus",
+  "body": {
+   "type": "bogus",
+   "payload": {}
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "type": {
+     "errors": [
+      "Invalid discriminator value. Expected 'error' | 'event' | 'identify' | 'performance'"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "type null",
+  "body": {
+   "type": null,
+   "payload": {}
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "type": {
+     "errors": [
+      "Invalid discriminator value. Expected 'error' | 'event' | 'identify' | 'performance'"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "name": "lcp negative",
+  "body": {
+   "type": "performance",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "lcp": -1
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "lcp": {
+       "errors": [
+        "Too small: expected number to be >=0"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "lcp too big",
+  "body": {
+   "type": "performance",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "lcp": 60001
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "lcp": {
+       "errors": [
+        "Too big: expected number to be <=60000"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "cls too big",
+  "body": {
+   "type": "performance",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "cls": 100.5
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "cls": {
+       "errors": [
+        "Too big: expected number to be <=100"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "lcp string",
+  "body": {
+   "type": "performance",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "lcp": "x"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "lcp": {
+       "errors": [
+        "Invalid input: expected number, received string"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "lcp null",
+  "body": {
+   "type": "performance",
+   "payload": {
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "lcp": null
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "lcp": {
+       "errors": [
+        "Invalid input: expected number, received null"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error version 2",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 2
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "version": {
+       "errors": [
+        "Invalid input: expected 1"
+       ]
+      },
+      "website": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "eventId": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "timestamp": {
+       "errors": [
+        "Invalid input: expected number, received undefined"
+       ]
+      },
+      "name": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "message": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "url": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error empty",
+  "body": {
+   "type": "error",
+   "payload": {}
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "version": {
+       "errors": [
+        "Invalid input: expected 1"
+       ]
+      },
+      "website": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "eventId": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "timestamp": {
+       "errors": [
+        "Invalid input: expected number, received undefined"
+       ]
+      },
+      "name": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "message": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      },
+      "url": {
+       "errors": [
+        "Invalid input: expected string, received undefined"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error name empty",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 1,
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "timestamp": 1000000000000,
+    "name": "",
+    "message": "m",
+    "url": "u"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "name": {
+       "errors": [
+        "Too small: expected string to have >=1 characters"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error tags array",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 1,
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "timestamp": 1000000000000,
+    "name": "E",
+    "message": "m",
+    "url": "u",
+    "tags": []
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "tags": {
+       "errors": [
+        "Invalid input: expected record, received array"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error fingerprint too long",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 1,
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "timestamp": 1000000000000,
+    "name": "E",
+    "message": "m",
+    "url": "u",
+    "fingerprint": [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "f"
+    ]
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "fingerprint": {
+       "errors": [
+        "Too big: expected array to have <=5 items"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error handled string",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 1,
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "timestamp": 1000000000000,
+    "name": "E",
+    "message": "m",
+    "url": "u",
+    "handled": "yes"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "handled": {
+       "errors": [
+        "Invalid input: expected boolean, received string"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error eventId invalid",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 1,
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "eventId": "x",
+    "timestamp": 1000000000000,
+    "name": "E",
+    "message": "m",
+    "url": "u"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "eventId": {
+       "errors": [
+        "Invalid UUID"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "error timestamp float",
+  "body": {
+   "type": "error",
+   "payload": {
+    "version": 1,
+    "website": "1e5a0000-0000-4000-8000-00000000ee10",
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "timestamp": 1000000000000.5,
+    "name": "E",
+    "message": "m",
+    "url": "u"
+   }
+  },
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [],
+   "properties": {
+    "payload": {
+     "errors": [],
+     "properties": {
+      "timestamp": {
+       "errors": [
+        "Invalid input: expected int, received number"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "root string",
+  "body": "not-an-object",
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [
+    "Invalid input: expected object, received string"
+   ]
+  }
+ },
+ {
+  "name": "root array",
+  "body": [
+   1,
+   2
+  ],
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [
+    "Invalid input: expected object, received array"
+   ]
+  }
+ },
+ {
+  "name": "root number",
+  "body": 5,
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [
+    "Invalid input: expected object, received number"
+   ]
+  }
+ },
+ {
+  "name": "root null",
+  "body": null,
+  "status": 400,
+  "error": {
+   "message": "Bad request",
+   "code": "bad-request",
+   "status": 400,
+   "errors": [
+    "Invalid input: expected object, received null"
+   ]
+  }
+ }
+]

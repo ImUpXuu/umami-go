@@ -1,0 +1,17 @@
+# Build output
+/umamid
+/dist/
+build/
+
+# Local environment
+.env
+.env.*
+
+# Go
+*.test
+*.out
+
+# Editor
+.idea/
+.vscode/
+# The container build context: assembled web bundle (not committed; produced by scripts/build-web-bundle.sh)

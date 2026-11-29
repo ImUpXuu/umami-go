@@ -1,0 +1,724 @@
+{
+  "generatedBy": "scripts/gen-ua-corpus.mjs",
+  "description": "Ground truth for umami ingestion UA handling: isbot gate + detect-browser browser/os + ua-parser-js device with umami laptop rule.",
+  "packages": {
+    "detect-browser": "5.3.0",
+    "isbot": "5.2.2",
+    "ua-parser-js": "2.0.10"
+  },
+  "screens": [
+    "",
+    "1920x1080",
+    "390x844"
+  ],
+  "getDeviceRule": "UAParser(ua).device.type || 'desktop'; if type==='desktop' && screen && screen.split('x')[0] <= 1920 -> 'laptop'",
+  "stats": {
+    "total": 54,
+    "bots": 27,
+    "nonBots": 27
+  },
+  "entries": [
+    {
+      "label": "persona:alice/chrome-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "persona:bob/safari-macos14",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+      "isbot": false,
+      "browser": "safari",
+      "os": "Mac OS",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "persona:carol/firefox-linux",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:125.0) Gecko/20100101 Firefox/125.0",
+      "isbot": false,
+      "browser": "firefox",
+      "os": "Linux",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "persona:dave/chrome-android14-pixel8",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Android OS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "persona:erin/safari-iphone-ios17",
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1",
+      "isbot": false,
+      "browser": "ios",
+      "os": "iOS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "persona:frank/edge-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0",
+      "isbot": false,
+      "browser": "edge-chromium",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:chrome125-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:edge125-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36 Edg/125.0.0.0",
+      "isbot": false,
+      "browser": "edge-chromium",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:firefox126-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:126.0) Gecko/20100101 Firefox/126.0",
+      "isbot": false,
+      "browser": "firefox",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:chrome125-macos14",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Mac OS",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:safari17.5-macos14",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15",
+      "isbot": false,
+      "browser": "safari",
+      "os": "Mac OS",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:firefox126-macos14",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14.5; rv:126.0) Gecko/20100101 Firefox/126.0",
+      "isbot": false,
+      "browser": "firefox",
+      "os": "Mac OS",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:edge125-macos14",
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15 Edg/125.0.0.0",
+      "isbot": false,
+      "browser": "edge-chromium",
+      "os": "Mac OS",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:chrome125-linux",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Linux",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:firefox126-ubuntu",
+      "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:126.0) Gecko/20100101 Firefox/126.0",
+      "isbot": false,
+      "browser": "firefox",
+      "os": "Linux",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:opera111-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36 OPR/111.0.0.0",
+      "isbot": false,
+      "browser": "opera",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "real:safari17.5-iphone-ios17",
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      "isbot": false,
+      "browser": "ios",
+      "os": "iOS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "real:crios125-iphone-ios17",
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/125.0.6422.80 Mobile/15E148 Safari/604.1",
+      "isbot": false,
+      "browser": "crios",
+      "os": "iOS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "real:fxios126-iphone-ios17",
+      "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/126.0 Mobile/15E148 Safari/605.1.15",
+      "isbot": false,
+      "browser": "fxios",
+      "os": "iOS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "real:safari17.5-ipad-ipados17",
+      "userAgent": "Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+      "isbot": false,
+      "browser": "ios",
+      "os": "iOS",
+      "device": "tablet",
+      "deviceWithScreen": {
+        "": "tablet",
+        "1920x1080": "tablet",
+        "390x844": "tablet"
+      }
+    },
+    {
+      "label": "real:chrome125-android14-pixel8",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Android OS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "real:chrome125-android14-galaxy-s24",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Android OS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "real:chrome125-android14-galaxy-a54",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Android OS",
+      "device": "mobile",
+      "deviceWithScreen": {
+        "": "mobile",
+        "1920x1080": "mobile",
+        "390x844": "mobile"
+      }
+    },
+    {
+      "label": "real:chrome125-android14-galaxy-tab-s9",
+      "userAgent": "Mozilla/5.0 (Linux; Android 14; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+      "isbot": false,
+      "browser": "chrome",
+      "os": "Android OS",
+      "device": "tablet",
+      "deviceWithScreen": {
+        "": "tablet",
+        "1920x1080": "tablet",
+        "390x844": "tablet"
+      }
+    },
+    {
+      "label": "real:ie11-win10",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Trident/7.0; rv:11.0) like Gecko",
+      "isbot": false,
+      "browser": "ie",
+      "os": "Windows 10",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:googlebot",
+      "userAgent": "Googlebot/2.1 (+http://www.google.com/bot.html)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:googlebot-compatible",
+      "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:bingbot",
+      "userAgent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:bingbot-chrome-ua",
+      "userAgent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+      "isbot": true,
+      "browser": "chrome",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:curl-8.4.0",
+      "userAgent": "curl/8.4.0",
+      "isbot": true,
+      "browser": "curl",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:python-requests-2.31",
+      "userAgent": "python-requests/2.31.0",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:go-http-client-1.1",
+      "userAgent": "Go-http-client/1.1",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:headlesschrome",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/125.0.6422.60 Safari/537.36",
+      "isbot": true,
+      "browser": "chrome",
+      "os": "Linux",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:playwright",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/125.0.6422.60 Safari/537.36 Playwright/1.44.0",
+      "isbot": true,
+      "browser": "chrome",
+      "os": "Linux",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:node-fetch",
+      "userAgent": "node-fetch/1.0 (+https://github.com/bitinn/node-fetch)",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:facebookexternalhit",
+      "userAgent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:facebookexternalhit-compatible",
+      "userAgent": "Mozilla/5.0 (compatible; FacebookExternalHit/1.1; +http://www.facebook.com/externalhit_uatext.php)",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:slackbot",
+      "userAgent": "Slackbot 1.0 (+https://api.slack.com/robots)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:slackbot-linkexpanding",
+      "userAgent": "Mozilla/5.0 (compatible; Slackbot-LinkExpanding 1.0; +https://api.slack.com/robots)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:empty",
+      "userAgent": "",
+      "isbot": false,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:wget",
+      "userAgent": "Wget/1.21.4",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:yandexbot",
+      "userAgent": "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:ahrefsbot",
+      "userAgent": "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:semrushbot",
+      "userAgent": "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:postman-runtime",
+      "userAgent": "PostmanRuntime/7.37.3",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:apache-httpclient",
+      "userAgent": "Apache-HttpClient/4.5.14 (Java/17.0.9)",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "bot:linkedinbot",
+      "userAgent": "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:newssapphire",
+      "userAgent": "Mozilla/5.0 (compatible; newssapphire/1.0)",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:googlebot-lookaround",
+      "userAgent": "Mozilla/5.0 (compatible; Googlebot/2.1)",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:chrome-channel-google-negative",
+      "userAgent": "Mozilla/5.0 Chrome/120 Channel/1.0",
+      "isbot": false,
+      "browser": "chrome",
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:mozilla-scan",
+      "userAgent": "Mozilla/5.0 scan",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:libhttp",
+      "userAgent": "Mozilla/5.0 libhttp",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:bots-underscore",
+      "userAgent": "Mozilla/5.0 (X11; Linux) bots_",
+      "isbot": true,
+      "browser": "searchbot",
+      "os": "Linux",
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    },
+    {
+      "label": "tricky:cu-scan",
+      "userAgent": "Mozilla/5.0 (compatible; cu-scan/1)",
+      "isbot": true,
+      "browser": null,
+      "os": null,
+      "device": "desktop",
+      "deviceWithScreen": {
+        "": "desktop",
+        "1920x1080": "laptop",
+        "390x844": "laptop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Everything the image build does not need. The build context is only used for
+# `COPY build/web`, the vendored openapi spec and the container scripts when the
+# Dockerfile route is taken; scripts/build-image.sh (the supported route) reads
+# those files directly and ignores this file.
+.git
+build/web/node_modules/.cache
+**/node_modules
+*.md
+deploy
+docs
+notes

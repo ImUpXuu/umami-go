@@ -1,0 +1,71 @@
+# Deployment compose for a memory-constrained host (1.6 GB).
+#
+# The image is built on the development machine and copied over with
+# `docker load -i umami-go-docker.tar`; this file never builds anything.
+#
+#   cp .env.example .env   &&  edit APP_SECRET / POSTGRES_PASSWORD
+#   docker compose up -d
+#
+# Hard caps below are sized for a 1.6 GB box: Postgres 320 MB, the app 640 MB,
+# leaving room for the host's other services.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    command: >
+      postgres
+      -c shared_buffers=64MB
+      -c work_mem=4MB
+      -c max_connections=50
+      -c effective_cache_size=192MB
+    environment:
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: umami
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 320M
+          cpus: "0.5"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  umami:
+    # Pulled from GHCR. Until the image is published, load it locally instead:
+    #   docker load -i umami-go-docker.tar   (produces ghcr.io/imupxuu/umami-go:<tag>)
+    image: ${UMAMI_GO_IMAGE:-ghcr.io/imupxuu/umami-go:latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${UMAMI_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgresql://umami:${POSTGRES_PASSWORD}@db:5432/umami
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET}
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:-}
+      # Go and Next live in this one container and must share TZ: the session
+      # salt's period start is computed in the process time zone.
+      TZ: ${TZ:-UTC}
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+      GEOLITE_DB_PATH: ${GEOLITE_DB_PATH:-}
+      DB_MAX_CONNS: ${DB_MAX_CONNS:-8}
+      LOG_FORMAT: json
+    volumes:
+      - ${GEOLITE_DIR:-./geo}:/geo:ro
+    deploy:
+      resources:
+        limits:
+          memory: 640M
+          cpus: "0.9"
+    # The image defines its own healthcheck (/app/container-healthcheck.sh,
+    # wget against /api/ready). No override here: one definition, no drift.
+
+volumes:
+  pgdata:
