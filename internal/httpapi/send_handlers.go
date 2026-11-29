@@ -13,11 +13,13 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/go-chi/chi/v5"
 
 	"github.com/umami-go/umami/internal/httpx"
 	"github.com/umami-go/umami/internal/ingest"
+	"github.com/umami-go/umami/internal/queries"
 )
 
 // handleSend ports POST /api/send. Validation mirrors
@@ -51,11 +53,10 @@ func (s *Server) processSend(w http.ResponseWriter, r *http.Request, body any, r
 		return
 	}
 
-	payload, _ := json.Marshal(collection.Payload)
 	result, err := s.collector.Collect(r.Context(), r, ingest.Request{
-		Type:        collection.Type,
-		Payload:     payload,
-		CacheHeader: r.Header.Get("x-umami-cache"),
+		Type:         collection.Type,
+		PayloadValue: &collection.Payload,
+		CacheHeader:  r.Header.Get("x-umami-cache"),
 	})
 	switch {
 	case err == nil:
@@ -346,6 +347,16 @@ func (s *Server) initCollectors() {
 		GeoDBPath:           getenv("GEOLITE_DB_PATH"),
 		GeoLookup:           s.geoLookupOnce(getenv("GEOLITE_DB_PATH")),
 	}
+	// Ingest website-existence cache: removes one GetWebsite per first request
+	// of a visit; a create/delete is picked up within the TTL.
+	s.collector.WebsiteLookup = newWebsiteExistsCache(s.Store, 5*time.Second, 4096).exists
+
+	// Batching flushers: enough to keep the fsync pipeline full without
+	// oversubscribing the pool. Counters are per flusher; each batch is one tx.
+	if n := batcherFlushers(); n > 0 {
+		s.batcher = queries.NewWriteBatcher(s.Store, n)
+		s.collector.Batcher = s.batcher
+	}
 	s.errorCollector = &ingest.ErrorCollector{
 		Store:           s.Store,
 		Secret:          s.Auth.Secret,
@@ -376,4 +387,18 @@ func (s *Server) geoLookupOnce(path string) func(string) (ingest.Location, bool)
 		}
 		return loc, found
 	}
+}
+
+// batcherFlushers reads UMAMI_WRITE_BATCHERS (default 4; 0 disables batching and
+// falls back to one transaction per request).
+func batcherFlushers() int {
+	v := strings.TrimSpace(getenv("UMAMI_WRITE_BATCHERS"))
+	if v == "" {
+		return 4
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < 0 {
+		return 4
+	}
+	return n
 }

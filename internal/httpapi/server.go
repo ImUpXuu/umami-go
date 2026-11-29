@@ -38,6 +38,7 @@ type Server struct {
 	Router         chi.Router
 	collector      *ingest.Collector
 	errorCollector *ingest.ErrorCollector
+	batcher        *queries.WriteBatcher
 	// Frontend proxies page requests to the Next standalone process (stage 6).
 	// Nil means no frontend is hosted and unknown paths answer the JSON 404.
 	Frontend http.Handler
@@ -393,10 +394,13 @@ func (s *Server) routes(openapiJSON []byte) chi.Router {
 // headersMiddleware reproduces next.config.ts headers() for /api/* plus the
 // global X-DNS-Prefetch-Control / CSP pair.
 func (s *Server) headersMiddleware(next http.Handler) http.Handler {
+	// The CSP is a constant for the process lifetime; rebuilding it per request
+	// showed up as allocation pressure on the send path.
+	csp := contentSecurityPolicy(s.Cfg)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
 		h.Set("X-DNS-Prefetch-Control", "on")
-		h.Set("Content-Security-Policy", contentSecurityPolicy(s.Cfg))
+		h.Set("Content-Security-Policy", csp)
 		if s.Cfg.ForceSSL {
 			h.Set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload")
 		}
@@ -503,4 +507,11 @@ var _ = time.Now
 // /api/auth/login and /api/2fa/verify, which are `skipAuth: true` in the reference.
 func withBodyNoAuth(r *http.Request) *requestContext {
 	return &requestContext{Body: httpx.ParamsFromJSON(httpx.ReadJSONBody(r))}
+}
+
+// Close drains background writers (the ingest write batcher).
+func (s *Server) Close() {
+	if s.batcher != nil {
+		s.batcher.Close()
+	}
 }

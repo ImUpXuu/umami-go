@@ -5,7 +5,14 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 )
+
+// Execer is satisfied by both *pgxpool.Pool and pgx.Tx, so every ingest write can
+// run standalone or inside the single transaction Collect uses.
+type Execer interface {
+	Exec(ctx context.Context, sql string, args ...any) (pgconn.CommandTag, error)
+}
 
 type SessionRow struct {
 	ID         string
@@ -24,7 +31,12 @@ type SessionRow struct {
 
 // CreateSession mirrors createSession(): ON CONFLICT (session_id) DO NOTHING.
 func (s *Store) CreateSession(ctx context.Context, r SessionRow) error {
-	_, err := s.Pool.Exec(ctx, `
+	return CreateSessionOn(ctx, s.Pool, r)
+}
+
+// CreateSessionOn runs the session upsert on an arbitrary executor (pool or tx).
+func CreateSessionOn(ctx context.Context, db Execer, r SessionRow) error {
+	_, err := db.Exec(ctx, `
 		insert into session (session_id, website_id, browser, os, device, screen, language,
 			country, region, city, distinct_id, created_at)
 		values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
@@ -70,7 +82,12 @@ type EventRow struct {
 
 // CreateEvent mirrors saveEvent()'s relational insert.
 func (s *Store) CreateEvent(ctx context.Context, e EventRow) error {
-	_, err := s.Pool.Exec(ctx, `
+	return CreateEventOn(ctx, s.Pool, e)
+}
+
+// CreateEventOn runs the event insert on an arbitrary executor (pool or tx).
+func CreateEventOn(ctx context.Context, db Execer, e EventRow) error {
+	_, err := db.Exec(ctx, `
 		insert into website_event (
 			event_id, website_id, session_id, visit_id, created_at, url_path, url_query,
 			utm_source, utm_medium, utm_campaign, utm_content, utm_term,
@@ -102,8 +119,13 @@ type EventDataRow struct {
 }
 
 func (s *Store) CreateEventData(ctx context.Context, rows []EventDataRow) error {
+	return CreateEventDataOn(ctx, s.Pool, rows)
+}
+
+// CreateEventDataOn runs the event_data inserts on an arbitrary executor.
+func CreateEventDataOn(ctx context.Context, db Execer, rows []EventDataRow) error {
 	for _, r := range rows {
-		if _, err := s.Pool.Exec(ctx, `
+		if _, err := db.Exec(ctx, `
 			insert into event_data (event_data_id, website_id, website_event_id, data_key,
 				string_value, number_value, date_value, data_type, created_at)
 			values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
@@ -116,7 +138,12 @@ func (s *Store) CreateEventData(ctx context.Context, rows []EventDataRow) error 
 }
 
 func (s *Store) UpsertSessionData(ctx context.Context, r EventDataRow, sessionID string, distinctID *string) error {
-	_, err := s.Pool.Exec(ctx, `
+	return UpsertSessionDataOn(ctx, s.Pool, r, sessionID, distinctID)
+}
+
+// UpsertSessionDataOn runs the session_data upsert on an arbitrary executor.
+func UpsertSessionDataOn(ctx context.Context, db Execer, r EventDataRow, sessionID string, distinctID *string) error {
+	_, err := db.Exec(ctx, `
 		insert into session_data (session_data_id, website_id, session_id, data_key,
 			string_value, number_value, date_value, data_type, distinct_id, created_at)
 		values ($1,$2,$3,$4,$5,$6,$7,$8,$9, coalesce($10, now()))
@@ -134,7 +161,12 @@ func (s *Store) UpsertSessionData(ctx context.Context, r EventDataRow, sessionID
 }
 
 func (s *Store) SaveSessionLink(ctx context.Context, websiteID, sessionID, distinctID string, createdAt time.Time) error {
-	_, err := s.Pool.Exec(ctx, `
+	return SaveSessionLinkOn(ctx, s.Pool, websiteID, sessionID, distinctID, createdAt)
+}
+
+// SaveSessionLinkOn runs the session_link insert on an arbitrary executor.
+func SaveSessionLinkOn(ctx context.Context, db Execer, websiteID, sessionID, distinctID string, createdAt time.Time) error {
+	_, err := db.Exec(ctx, `
 		insert into session_link (website_id, session_id, distinct_id, created_at)
 		values ($1,$2,$3,$4)
 		on conflict (website_id, distinct_id, session_id) do nothing`,
@@ -143,7 +175,12 @@ func (s *Store) SaveSessionLink(ctx context.Context, websiteID, sessionID, disti
 }
 
 func (s *Store) UpdateSessionDistinctID(ctx context.Context, websiteID, sessionID, distinctID string) error {
-	_, err := s.Pool.Exec(ctx, `
+	return UpdateSessionDistinctIDOn(ctx, s.Pool, websiteID, sessionID, distinctID)
+}
+
+// UpdateSessionDistinctIDOn runs the distinct-id update on an arbitrary executor.
+func UpdateSessionDistinctIDOn(ctx context.Context, db Execer, websiteID, sessionID, distinctID string) error {
+	_, err := db.Exec(ctx, `
 		update session set distinct_id = $3
 		where website_id = $1 and session_id = $2 and coalesce(distinct_id, '') = ''`,
 		websiteID, sessionID, distinctID)
@@ -166,7 +203,12 @@ type RevenueRow struct {
 // numeric(19,4), so Postgres rounds exactly like the reference's single-row
 // insert does.
 func (s *Store) CreateRevenue(ctx context.Context, r RevenueRow) error {
-	_, err := s.Pool.Exec(ctx, `
+	return CreateRevenueOn(ctx, s.Pool, r)
+}
+
+// CreateRevenueOn runs the revenue insert on an arbitrary executor.
+func CreateRevenueOn(ctx context.Context, db Execer, r RevenueRow) error {
+	_, err := db.Exec(ctx, `
 		insert into revenue (revenue_id, website_id, session_id, event_id, event_name,
 			currency, revenue, created_at)
 		values ($1,$2,$3,$4,$5,$6,$7,$8)`,

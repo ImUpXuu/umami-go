@@ -8,6 +8,7 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"net/http/pprof" //nolint:gosec // registered behind UMAMI_PPROF
 	"os"
 	"os/exec"
 	"os/signal"
@@ -26,6 +27,7 @@ const version = "3.5.0"
 
 func main() {
 	httpx.SetupLogging()
+	_ = pprof.Index
 	var (
 		migrateOnly = flag.Bool("migrate", false, "apply migrations and exit")
 		addr        = flag.String("addr", "", "listen address (default :$PORT or :3000)")
@@ -104,6 +106,15 @@ func main() {
 		listenAddr = ":" + port
 	}
 
+	// Profiling endpoint: enabled only with UMAMI_PPROF=1 (development and
+	// load-test builds). It never ships enabled in production compose.
+	if os.Getenv("UMAMI_PPROF") == "1" {
+		go func() {
+			log.Printf("pprof listening on 127.0.0.1:6060")
+			_ = http.ListenAndServe("127.0.0.1:6060", http.DefaultServeMux)
+		}()
+	}
+
 	httpServer := &http.Server{
 		Addr:              listenAddr,
 		Handler:           server.Router,
@@ -127,6 +138,7 @@ func main() {
 	// Graceful shutdown: stop accepting, let in-flight requests (a replay
 	// upload or a dashboard query can run for seconds) finish, then close the
 	// pool. The timeout bounds a hung handler.
+	server.Close()
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	if err := httpServer.Shutdown(shutdownCtx); err != nil {

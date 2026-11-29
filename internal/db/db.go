@@ -58,6 +58,11 @@ func Connect(ctx context.Context, databaseURL string) (*DB, error) {
 	cfg.MaxConnIdleTime = 5 * time.Minute
 	cfg.MaxConnLifetime = 30 * time.Minute
 	cfg.HealthCheckPeriod = time.Minute
+	// UMAMI_SQL_TRACE=1 logs one line per statement with its duration: the
+	// measurement used to decide whether the send path is round-trip bound.
+	if os.Getenv("UMAMI_SQL_TRACE") == "1" {
+		cfg.ConnConfig.Tracer = &sqlTracer{}
+	}
 
 	schema := SchemaFromURL(databaseURL)
 	if schema != "" {
@@ -276,4 +281,32 @@ func envInt(name string, def int) int {
 		return def
 	}
 	return n
+}
+
+// sqlTracer counts and logs statements (development only).
+type sqlTracer struct{}
+
+type sqlTraceQueryKey struct{}
+
+func (t *sqlTracer) TraceQueryStart(ctx context.Context, _ *pgx.Conn, data pgx.TraceQueryStartData) context.Context {
+	ctx = context.WithValue(ctx, sqlTraceStartKey{}, time.Now())
+	return context.WithValue(ctx, sqlTraceQueryKey{}, data.SQL)
+}
+
+func (t *sqlTracer) TraceQueryEnd(ctx context.Context, _ *pgx.Conn, data pgx.TraceQueryEndData) {
+	start, _ := ctx.Value(sqlTraceStartKey{}).(time.Time)
+	q, _ := ctx.Value(sqlTraceQueryKey{}).(string)
+	oneLine := strings.ReplaceAll(strings.TrimSpace(data.CommandTag.String()), "\n", " ")
+	log.Printf("SQL %7.2fms %s tag=%s", float64(time.Since(start).Microseconds())/1000.0,
+		truncateSQL(q), oneLine)
+}
+
+type sqlTraceStartKey struct{}
+
+func truncateSQL(q string) string {
+	q = strings.Join(strings.Fields(q), " ")
+	if len(q) > 90 {
+		return q[:90] + "..."
+	}
+	return q
 }

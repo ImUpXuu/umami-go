@@ -53,6 +53,30 @@ from pg_stat_statements order by total_exec_time desc limit 12;
 The compose file sets conservative Postgres memory parameters
 (`shared_buffers=64MB`, `work_mem=4MB`) for a 1.6 GB host.
 
+## Ingest write path (stage-7 follow-up)
+
+`/api/send` used to commit once per statement, so its ceiling was the
+database's single-row commit rate (measured ~900/s with fsync on, `dbbench`).
+Now:
+
+- the whole write set of one request runs in **one transaction**;
+- `WriteBatcher` groups up to 32 concurrent requests into **one transaction**,
+  so one WAL fsync covers a batch. Each handler still returns only after its
+  rows are committed (read-your-writes is unchanged); if a batched commit fails,
+  every job is retried on its own so only the failing request reports an error.
+  `UMAMI_WRITE_BATCHERS` sets the number of flushers (default 4, `0` disables).
+- UA parsing (`BrowserName`/`DetectOS`/`DeviceType`) and the bot check are
+  memoised in bounded caches (4096 entries, cleared wholesale when full);
+- the decoded payload is passed straight from validation into the collector
+  instead of being re-marshalled/unmarshalled;
+- the ingest website-existence check is cached for 5 s (a create/delete is
+  picked up within that window);
+- the CSP header string is built once at startup;
+- `GOGC=400` / `GOMEMLIMIT=64MiB` (image and compose defaults) cut GC CPU
+  roughly in half while keeping RSS bounded.
+
+Measured effect is in `~/workspace/notes/umami-go-perf-brand.md`.
+
 ## Load smoke
 
 `tools/loadgen` posts to `/api/send` from Go (a scripted client maxes out before

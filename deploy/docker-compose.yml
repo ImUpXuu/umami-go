@@ -57,6 +57,8 @@ services:
       GEOLITE_DB_PATH: ${GEOLITE_DB_PATH:-}
       DB_MAX_CONNS: ${DB_MAX_CONNS:-8}
       LOG_FORMAT: json
+      GOGC: ${GOGC:-400}
+      GOMEMLIMIT: ${GOMEMLIMIT:-64MiB}
     volumes:
       - ${GEOLITE_DIR:-./geo}:/geo:ro
     deploy:

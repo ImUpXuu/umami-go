@@ -50,11 +50,21 @@ func init() {
 	re2SafePattern = re
 }
 
+// botCache memoises IsBot. The combined 201-alternative regex is expensive on a
+// ~110-character UA and the same handful of UAs repeat for millions of events;
+// the profile showed IsBot at ~34% of the send path. Pure function of the UA, so
+// caching cannot change behaviour.
+var botCache = newUAParseCache(4096)
+
 // IsBot mirrors isBot(). The empty string is not a bot.
 func IsBot(ua string) bool {
 	if ua == "" {
 		return false
 	}
+	return botCache.getBool(ua)
+}
+
+func isBotUncached(ua string) bool {
 	if re2SafePattern == nil {
 		return naivePattern.MatchString(ua)
 	}

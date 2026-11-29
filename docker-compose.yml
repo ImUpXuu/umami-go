@@ -49,7 +49,10 @@ services:
       BASE_URL: ${BASE_URL:-http://localhost:3000}
       FORCE_SSL: ${FORCE_SSL:-}
       # Optional geo: mount the mmdb and point GEOLITE_DB_PATH at it.
-      GEOLITE_DB_PATH: ${GEOLITE_DB_PATH:-}
+      GEOLITE_DB_PATH: ${GEOLITE_DB_PATH:-/geo/GeoLite2-City.mmdb}
+      # Measured GC tuning for the ingest path (see docs/operations.md).
+      GOGC: ${GOGC:-400}
+      GOMEMLIMIT: ${GOMEMLIMIT:-64MiB}
     volumes:
       - ${GEOLITE_DIR:-./geo}:/geo:ro
     deploy:

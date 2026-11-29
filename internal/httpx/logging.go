@@ -7,7 +7,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/go-chi/chi/v5"
 )
 
 // RequestLogger installs structured access logging (slog, JSON to stderr).
@@ -29,15 +28,16 @@ func RequestLogger(next http.Handler) http.Handler {
 		} else if rec.status >= 400 {
 			level = slog.LevelWarn
 		}
+		// Only the fields that are cheap to obtain. The route pattern lookup and
+		// the user agent string were measurable on the send path; the request id
+		// is not needed for an access log and the client IP is already in the
+		// collector's logs when it matters.
 		slog.Log(r.Context(), level, "http",
 			"method", r.Method,
 			"path", r.URL.Path,
-			"route", chi.RouteContext(r.Context()).RoutePattern(),
 			"status", rec.status,
 			"bytes", rec.bytes,
 			"duration_ms", float64(time.Since(start).Microseconds())/1000.0,
-			"ip", r.Header.Get("x-forwarded-for"),
-			"user_agent", r.UserAgent(),
 		)
 	})
 }

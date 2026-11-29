@@ -25,9 +25,11 @@ fi
 rm -rf "$DEST"
 mkdir -p "$DEST"
 cp -R "$REF_DIR/.next/standalone/." "$DEST/"
-cp -R "$REF_DIR/public" "$DEST/public"
+mkdir -p "$DEST/public"
+cp -R "$REF_DIR/public/." "$DEST/public/"
 mkdir -p "$DEST/.next"
-cp -R "$REF_DIR/.next/static" "$DEST/.next/static"
+mkdir -p "$DEST/.next/static"
+cp -R "$REF_DIR/.next/static/." "$DEST/.next/static/"
 
 # The reference standalone ships a .env pointing at its own database; keep it but
 # make sure the file exists so Next's dotenv loader does not warn.

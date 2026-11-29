@@ -143,10 +143,26 @@ var osRules = []rule{
 
 // BrowserName mirrors detect-browser's browserName(): the rule name of the first
 // match, or "" (JS null).
+// uaCache memoises the three UA parses. Real traffic sends a handful of
+// distinct user agents, and each parse is a long chain of regexes: the CPU
+// profile showed DeviceType + BrowserName + DetectOS at ~50% of the send path.
+// The result is a pure function of the UA string, so caching cannot change
+// behaviour. Bounded so hostile clients cannot grow it without limit.
+var uaCache = newUAParseCache(4096)
+
 func BrowserName(ua string) string {
 	if ua == "" {
 		return ""
 	}
+	return uaCache.get(ua).browser
+}
+
+// DetectOS mirrors detect-browser's detectOS(): the first matching OS name or "".
+func DetectOS(ua string) string {
+	return uaCache.get(ua).os
+}
+
+func browserNameUncached(ua string) string {
 	for _, r := range browserRules {
 		if _, ok := r.match(ua); ok {
 			return r.name
@@ -155,8 +171,7 @@ func BrowserName(ua string) string {
 	return ""
 }
 
-// DetectOS mirrors detect-browser's detectOS(): the first matching OS name or "".
-func DetectOS(ua string) string {
+func detectOSUncached(ua string) string {
 	for _, r := range osRules {
 		if _, ok := r.match(ua); ok {
 			return r.name
@@ -360,6 +375,10 @@ var (
 
 // DeviceType mirrors UAParser(ua).device.type.
 func DeviceType(ua string) string {
+	return uaCache.get(ua).device
+}
+
+func deviceTypeUncached(ua string) string {
 	// ua-parser truncates the UA to 500 characters before parsing.
 	if len(ua) > 500 {
 		ua = ua[:500]
